@@ -1,6 +1,6 @@
-import { TodoItem, TodoList } from "./classes";
+import { TodoItem, TodoList } from "./classes.js";
 
-class Command {
+export class Command {
   name;
   args; // typically are Arrays
   constructor(name, args) {
@@ -9,12 +9,12 @@ class Command {
   }
 }
 
-const Commands = {
+export const Commands = {
   ADD: "add",
   DELETE: "delete",
 };
 
-const CommandExecutor = {
+export const CommandExecutor = {
   execute(command) {
     const todoList = TodoList.getInstance();
     switch (command.name) {

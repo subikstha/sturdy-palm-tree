@@ -36,12 +36,14 @@ export class TodoList {
     const array = Array.from(this.#data);
     const todoExists = array.filter((t) => t.equals(item)).length > 0;
     if (!todoExists) this.#data.add(item);
+    this.notify();
   }
   delete(todo_text) {
     const array = Array.from(this.#data);
     // TODO: check for errors
     const todoToDelete = array.filter((t) => t.text == todo_text)[0];
     this.#data.delete(todoToDelete);
+    this.notify();
   }
   find(todo_text) {
     const array = Array.from(this.#data);
