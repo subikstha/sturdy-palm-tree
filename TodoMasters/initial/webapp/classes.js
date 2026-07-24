@@ -30,6 +30,27 @@ class TodoList {
       throw new Error("Use TodoList.getInstance() to access the list"); // prevent const todoList3 = new TodoList()
     }
   }
+
+  //   List Behavior
+  add(item) {
+    const array = Array.from(this.#data);
+    const todoExists = array.filter((t) => t.equals(item)).length > 0;
+    if (!todoExists) this.#data.add(item);
+  }
+  delete(todo_text) {
+    const array = Array.from(this.#data);
+    // TODO: check for errors
+    const todoToDelete = array.filter((t) => t.text == todo_text)[0];
+    this.#data.delete(todoToDelete);
+  }
+  find(todo_text) {
+    const array = Array.from(this.#data);
+    return array.find((t) => t.text == todo_text);
+  }
+  replaceList(list) {
+    this.#data = list;
+    this.notify();
+  }
 }
 
 Object.assign(TodoList.prototype, observerMixin);
