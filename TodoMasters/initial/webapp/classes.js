@@ -1,6 +1,6 @@
 import { observerMixin } from "./mixin.js";
 
-class TodoItem {
+export class TodoItem {
   constructor(text) {
     this.text = text;
   }
@@ -11,7 +11,7 @@ class TodoItem {
 }
 
 // Since we want only one TodoList this is a candidate for a Singleton
-class TodoList {
+export class TodoList {
   // Data
   #data = new Set(); // #data means it is private field that cannot be accessed from the outside
   get items() {
