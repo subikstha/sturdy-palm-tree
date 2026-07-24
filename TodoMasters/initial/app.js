@@ -1,5 +1,6 @@
 import { TodoList } from "./webapp/classes.js";
 import { Command, CommandExecutor, Commands } from "./webapp/command.js";
+import { LocalStorage } from "./webapp/storage.js";
 
 globalThis.DOM = {};
 const DOM = globalThis.DOM;
@@ -38,7 +39,21 @@ document.addEventListener("DOMContentLoaded", () => {
       CommandExecutor.execute(cmd);
     }
   });
+});
 
+document.addEventListener("DOMContentLoaded", () => {
   // renderList();
   TodoList.getInstance().addObserver(renderList);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  LocalStorage.load();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey && event.key === "p") {
+    event.preventDefault();
+    const cmd = new Command(Commands.ADD);
+    CommandExecutor.execute(cmd);
+  }
 });
