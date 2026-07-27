@@ -4,11 +4,12 @@ import API from './services/API.js';
 
 // Web Components Imports
 import MenuPage from './components/MenuPage.js';
-import OrderPage from './components/OrderPage.js';
+// import OrderPage from './components/OrderPage.js';
 import DetailsPage from './components/DetailsPage.js';
 import { loadData } from "./services/Menu.js";
 
 window.app = {}
+console.log('This is from app.js')
 
 const $ = () => document.querySelector.call(this, arguments);
 const $$ = () => document.querySelectorAll.call(this, arguments);
